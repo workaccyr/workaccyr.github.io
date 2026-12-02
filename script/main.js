@@ -170,7 +170,7 @@ if (plannerGrid) {
 
   function showPlan() {
     plannerGrid.innerHTML = "";
-    for (let i = 0; i < days.length; i){
+    for (let i = 0; i < days.length; i++){
       let day = days[i];
     let plannedMeal = mealPlan[day] || "No meal planned yet";
     plannerGrid.innerHTML += `
