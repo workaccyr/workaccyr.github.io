@@ -170,4 +170,74 @@ if (plannerGrid) {
 
   function showPlan() {
     plannerGrid.innerHTML = "";
-    for (let i = 0; i < days.length; i
+    for (let i = 0; i < days.length; i){
+      let day = days[i];
+    let plannedMeal = mealPlan[day] || "No meal planned yet";
+    plannerGrid.innerHTML += `
+      <div class="card">
+        <h3>${day}</h3>
+        <p><strong>Meal:</strong> ${plannedMeal}</p>
+        <button class="btn btn-danger" onclick="clearPlan('${day}')">Remove</button>
+      </div>`;
+  }
+}
+
+  window.clearPlan = function(day) {
+    delete mealPlan[day];
+    saveAll();
+    showPlan();
+  };
+
+  document.getElementById("meal-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let day = document.getElementById("plan-day").value;
+    let title = document.getElementById("plan-recipe").value;
+    mealPlan[day] = title;
+    saveAll();
+    showPlan();
+  });
+
+  showPlan();
+}
+
+// --- 4. TRACKER PAGE (tracking.html) ---
+let logList = document.getElementById("log-list");
+if (logList) {
+  function showLogs() {
+    logList.innerHTML = "";
+    let totalCals = 0;
+
+    for (let i = 0; i < foodLogs.length; i++) {
+      let log = foodLogs[i];
+      totalCals += log.calories;
+      logList.innerHTML += `
+        <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <div>
+            <strong>${log.food}</strong> - <span style="color: var(--muted);">${log.calories} kcal</span>
+          </div>
+          <button class="btn btn-danger" onclick="deleteLog(${i})">Delete</button>
+        </div>`;
+    }
+
+    document.getElementById("total-calories").textContent = totalCals;
+  }
+
+  window.deleteLog = function(index) {
+    foodLogs.splice(index, 1);
+    saveAll();
+    showLogs();
+  };
+
+  document.getElementById("log-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let food = document.getElementById("log-food").value;
+    let calories = Number(document.getElementById("log-calories").value);
+
+    foodLogs.push({ id: Date.now(), food: food, calories: calories });
+    saveAll();
+    this.reset();
+    showLogs();
+  });
+
+  showLogs();
+}
